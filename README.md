@@ -4,6 +4,13 @@
   </a>
 </p>
 
+<h1 align="center"><a href="https://github.com/Charlie-Zhao-666/N-Body-Simulation/releases/download/desktop-v2026.11.19/NBody-Lab-Windows-x64-Portable-2026-11-19.zip">💻 DOWNLOAD WINDOWS DESKTOP APP (.EXE)</a></h1>
+
+<p align="center"><strong>Download the ZIP → Extract the entire folder → Double-click <code>N-body Lab.exe</code></strong><br>Python and scientific dependencies are included. No Python installation or pip setup required.<br>Windows 11 x64 · 1.72 GiB download · Approximately 2.71 GiB extracted</p>
+
+<p align="center"><a href="https://github.com/Charlie-Zhao-666/N-Body-Simulation/releases/tag/desktop-v2026.11.19">Release notes, SHA-256 checksum and full download instructions</a> · Desktop build 2026-11-19</p>
+
+
 <h1 align="center"><a href="https://nbody-lab-charlie.zsh13718187275.chatgpt.site">🚀 CLICK TO LAUNCH N-BODY LAB 🚀</a></h1>
 
 <p align="center"><strong>Run the simulation in your browser · No installation required</strong><br>The required runtime loads automatically on first use. Please allow initialization to finish.</p>
@@ -18,7 +25,7 @@
 
 **[Open N-body Lab in your browser](https://nbody-lab-charlie.zsh13718187275.chatgpt.site)** — explore the simulation online without installing Python, setting up an environment, or installing libraries. The required Python runtime and libraries load automatically in your browser on first use, so the initial launch may take some time. Computation runs locally in your browser.
 
-## Download and run the Lab
+## Python source package
 
 **[Download the N-body Lab source ZIP](https://github.com/Charlie-Zhao-666/N-Body-Simulation/raw/refs/heads/main/downloads/NBody-Lab-source.zip)** (2026-11-13). The ZIP includes the desktop application, built-in orbits, helper modules, dependency lists, and a [Chinese setup and file guide](downloads/RUN_LAB.md). Extract the entire ZIP into a writable folder. You can start a new simulation without downloading historical plots or trajectories.
 
