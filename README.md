@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://nbody-lab-charlie.zsh13718187275.chatgpt.site">
+  <a href="https://charlie-zhao-666.github.io/nbody-lab/">
     <img src="docs/assets/web-lab-launch.gif?v=figure-eight-en" alt="Launch N-Body Lab in your browser — no Python installation or environment setup" width="100%">
   </a>
 </p>
@@ -11,7 +11,7 @@
 <p align="center"><a href="https://github.com/Charlie-Zhao-666/N-Body-Simulation/releases/tag/desktop-v2026.11.19">Release notes, SHA-256 checksum and full download instructions</a> · Desktop build 2026-11-19</p>
 
 
-<h1 align="center"><a href="https://nbody-lab-charlie.zsh13718187275.chatgpt.site">🚀 CLICK TO LAUNCH N-BODY LAB 🚀</a></h1>
+<h1 align="center"><a href="https://charlie-zhao-666.github.io/nbody-lab/">🚀 CLICK TO LAUNCH N-BODY LAB 🚀</a></h1>
 
 <p align="center"><strong>Run the simulation in your browser · No installation required</strong><br>The required runtime loads automatically on first use. Please allow initialization to finish.</p>
 
@@ -23,7 +23,7 @@
 
 ## Try the web version
 
-**[Open N-body Lab in your browser](https://nbody-lab-charlie.zsh13718187275.chatgpt.site)** — explore the simulation online without installing Python, setting up an environment, or installing libraries. The required Python runtime and libraries load automatically in your browser on first use, so the initial launch may take some time. Computation runs locally in your browser.
+**[Open N-body Lab in your browser](https://charlie-zhao-666.github.io/nbody-lab/)** — explore the simulation online without installing Python, setting up an environment, or installing libraries. The required Python runtime and libraries load automatically in your browser on first use, so the initial launch may take some time. Computation runs locally in your browser.
 
 ## Python source package
 

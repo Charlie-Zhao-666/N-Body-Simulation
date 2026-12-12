@@ -56,4 +56,4 @@ MPFR 随包 DLL 对应 Windows x64，其他系统需要相应平台库，或选�
 
 网页版可在浏览器体验，无需自行安装 Python 或依赖，首次使用自动加载资源。
 
-https://nbody-lab-charlie.zsh13718187275.chatgpt.site
+https://charlie-zhao-666.github.io/nbody-lab/
