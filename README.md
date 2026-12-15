@@ -19,7 +19,9 @@
 
 # Interactive N-Body Lab
 
-**A Python laboratory for Newtonian N-body dynamics, numerical-error analysis, adaptive time stepping, and CPU/CUDA comparisons.**
+**A Python laboratory for Newtonian N-body dynamics and an independent study of energy-error-band (EEB) control with high-order Taylor integration.**
+
+The current research examines trajectory accuracy, computational cost and cumulative energy drift in controlled binary and periodic three-body tests. It develops a proposed EEB controller, evaluates its optimized Taylor45 implementation against native REBOUND IAS15, and checks where local energy control succeeds and fails.
 
 ## Try the web version
 
@@ -69,17 +71,34 @@ Listed by development stage, starting with the original model and continuing thr
 
 The early milestones are recorded in commits [4893a91](https://github.com/Charlie-Zhao-666/N-Body-Simulation/commit/4893a91) (original model and conservation analysis), [c9f606c](https://github.com/Charlie-Zhao-666/N-Body-Simulation/commit/c9f606c) (seed control), [5daddb6](https://github.com/Charlie-Zhao-666/N-Body-Simulation/commit/5daddb6) (known orbits) and [ee2b2e4](https://github.com/Charlie-Zhao-666/N-Body-Simulation/commit/ee2b2e4) (RK4 selection). Later interactive development was published together in [18a13f5](https://github.com/Charlie-Zhao-666/N-Body-Simulation/commit/18a13f5); its stages above follow the development record, not separate per-feature Git timestamps.
 
-## Step energy error band update (2026-11-13)
+## Energy-band research: accuracy, cost and drift
 
-The current application includes **Step energy error band**, DOP853, Taylor45/100/150/200, and optional MPFR precision backends. The ZIP and repository-root source include the companion modules required by these features. See the [updated setup and file guide](downloads/RUN_LAB.md) and [Taylor backend guide](TAYLOR_README.md).
+I proposed an **energy-error-band (EEB)** controller that changes the trial step and retries from the same accepted state. Its optimized combination with a **45th-order Taylor integrator** reuses the expansion coefficients during retries. The Taylor method itself is established; the research contribution is the specific EEB control design, its implementation with that integrator, and the tests of its efficiency and limitations.
 
-To try the energy-band controller, enable adaptive time stepping and select **Step energy error band**. Set the lower and upper limits on the measured absolute single-step total-energy change. **Node drift limit** additionally limits the offset from the initial energy at accepted nodes; zero disables this guard. With a positive limit, the energy plot shows red dashed drift bounds. Rejected trials restart from the same accepted state. The final clipped step and the cumulative-priority rule can waive the lower bound. These checks use float64 energy snapshots and do not provide a bound on trajectory position error.
+The **15 December 2026 research draft** compares this implementation with **native REBOUND IAS15** on six planar, equal-mass initial states and two longer-duration extensions, using independent reference trajectories. At a common sampled-position-error threshold of **10^-9 code lengths**, the selected IAS15-to-EEB median integration-cost ratios range from **1.09 to 5.52**. These are exploratory threshold comparisons: achieved errors differ, step-interior output needs validation, and diagnostic exclusions affect candidate selection. They do not establish a general speed ranking at matched achieved accuracy.
 
-This publication synchronizes the existing implementation. The earlier experiment reports below retain their original versions and scopes.
+A separate comparison holds the Taylor45 integrator fixed: EEB has lower selected costs in **five cases**, while a coefficient-based controller has lower selected costs in **three**. A **100-period eccentric-binary test** also shows cumulative energy drift despite stepwise acceptance. Trajectory accuracy and accumulated drift therefore require independent checks alongside the controller's local energy condition. Independent references include arbitrary-precision Brutus checks on two difficult cases.
 
-## Work scale research update (2026-11-02)
+### Current report and supporting material
 
-I am currently testing four variants of my experimental **Work scale** adaptive controller: **Original, Align, Average and Predicted**. The question is which choice best resolves close encounters when energy error, fitted drift and actual computation cost are considered together. There is no overall winner yet. The older conversational name was Work skill; the application uses Work scale.
+| Material | File | Version |
+| --- | --- | --- |
+| English research draft | [Report1 · English PDF](docs/reports/current/Report1_Research_Draft_English.pdf) | 15 Dec 2026 · 6 pages |
+| Chinese research draft | [Report1 · 中文 PDF](docs/reports/current/Report1_Research_Draft_Chinese.pdf) | 15 Dec 2026 · 7 pages |
+| Scientific supplement | [Scientific Supplement · English PDF](docs/reports/current/Report1_Scientific_Supplement.pdf) | 14 Dec 2026 · 5 pages |
+| Comparison data | [Data appendix · CSV](docs/reports/current/Report1_Comparison_Data.csv) | 12 Dec 2026 · 32 rows, 14 columns |
+
+The manuscripts remain **research drafts**. The supplementary methods and archived comparison rows retain their own version dates; the CSV includes EEB, IAS15, DOP853 and standard Taylor45 results.
+
+### Desktop controller controls
+
+The published desktop application includes **Step energy error band**, DOP853, Taylor45/100/150/200, and optional MPFR precision backends. The repository-root source and downloadable source ZIP were synchronized on 13 November 2026; the December research draft describes a separately optimized benchmark implementation, rather than a new desktop-source release. See the [setup and file guide](downloads/RUN_LAB.md) and [Taylor backend guide](TAYLOR_README.md).
+
+To try the desktop energy-band controller, enable adaptive time stepping and select **Step energy error band**. Set the lower and upper limits on the measured absolute single-step total-energy change. **Node drift limit** additionally limits the offset from the initial energy at accepted nodes; zero disables this guard. With a positive limit, the energy plot shows red dashed drift bounds. Rejected trials restart from the same accepted state. The final clipped step and the cumulative-priority rule can waive the lower bound. These checks use float64 energy snapshots and do not bound trajectory position error.
+
+## Historical Work scale experiments (2026-11-02)
+
+The 2 November study tested four variants of my experimental **Work scale** adaptive controller: **Original, Align, Average and Predicted**. The question is which choice best resolves close encounters when energy error, fitted drift and actual computation cost are considered together. There is no overall winner yet. The older conversational name was Work skill; the application uses Work scale.
 
 All four use starting velocity and the same mass-weighted, normalized two-term indicator:
 
@@ -242,7 +261,7 @@ The **earlier 2026-10-07 dictionary/GPU study** used 1000 steps and finer low-N 
 - Extend energy-drift analysis: sampled trend fitting is implemented; repeat-sampling robustness and relatively flat interval/baseline recovery analysis remain to be evaluated. See the [planned analysis](docs/ROADMAP.md#planned-long-term-energy-drift-and-recovery-analysis).
 - Controlled experiments with gravitational softening or regularization; document any physical model change.
 - Broaden validation and equal-accuracy cost comparisons of the implemented DOP853 and Taylor integrators.
-- A formal project report with reproducible figures and a wider suite of initial conditions.
+- Extend the current research draft with validated step-interior output, independent matched-error timing confirmation and a wider suite of initial conditions.
 - Dark-matter halo models and a physically specified galaxy-merger study; these are not part of the current point-mass validation suite.
 
 See the [roadmap](docs/ROADMAP.md) for priorities and completion criteria.
