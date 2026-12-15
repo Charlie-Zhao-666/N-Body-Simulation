@@ -1,3 +1,7 @@
+<h1 align="center"><a href="docs/reports/current/Report1_Research_Draft_English.pdf">📄 READ THE RESEARCH REPORT</a></h1>
+
+<p align="center"><strong><a href="docs/reports/current/Report1_Research_Draft_English.pdf">English report (PDF)</a> &nbsp;·&nbsp; <a href="docs/reports/current/Report1_Comparison_Data.csv">Experimental data (CSV)</a> &nbsp;·&nbsp; <a href="docs/reports/current/Report1_Scientific_Supplement.pdf">Scientific supplement (PDF)</a></strong><br>Energy-band control with high-order Taylor integration: accuracy, cost and drift in few-body systems<br><sub>Research draft · Updated 15 December 2026</sub></p>
+
 <p align="center">
   <a href="https://charlie-zhao-666.github.io/nbody-lab/">
     <img src="docs/assets/web-lab-launch.gif?v=figure-eight-en" alt="Launch N-Body Lab in your browser — no Python installation or environment setup" width="100%">
